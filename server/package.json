@@ -9,7 +9,6 @@
     "test": "jest --runInBand --forceExit"
   },
   "dependencies": {
-    "@google/genai": "^0.14.0",
     "@pinecone-database/pinecone": "^5.1.2",
     "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",
