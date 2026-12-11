@@ -23,20 +23,20 @@ jobs:
         run: npm install -g npm@11
 
       - name: Install backend dependencies
-        working-directory: server
+        working-directory: backend
         run: npm ci
 
       - name: Run backend Jest & Supertest suite
-        working-directory: server
+        working-directory: backend
         run: npm test
 
       - name: Install frontend dependencies
-        working-directory: client
+        working-directory: frontend
         run: npm ci
 
       - name: Build React frontend
-        working-directory: client
+        working-directory: frontend
         run: npm run build
 
       - name: Build backend Docker image
-        run: docker build -t ai-study-assistant-server ./server
+        run: docker build -t ai-study-assistant-server ./backend

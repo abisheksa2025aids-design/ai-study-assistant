@@ -147,7 +147,7 @@ sequenceDiagram
 
 ```text
 ai-study-assistant/
-├── client/
+├── frontend/
 │   ├── src/
 │   │   ├── pages/
 │   │   │   ├── AskPage.jsx
@@ -166,7 +166,7 @@ ai-study-assistant/
 │   ├── index.html
 │   ├── package.json
 │   └── vercel.json
-├── server/
+├── backend/
 │   ├── src/
 │   │   ├── app.js
 │   │   ├── config.js
@@ -198,19 +198,19 @@ ai-study-assistant/
 
 ```bash
 # Backend
-cd server
+cd backend
 npm install
 
 # Frontend
-cd ../client
+cd ../frontend
 npm install
 ```
 
 ### 2. Configure Environment Variables
 
-Copy `.env.example` to `.env` in both `server/` and `client/` (never commit `.env` files).
+Copy `.env.example` to `.env` in both `backend/` and `frontend/` (never commit `.env` files).
 
-**Backend (`server/.env`)**
+**Backend (`backend/.env`)**
 - `PORT` — Express server port (default `5000`)
 - `MONGODB_URI` — MongoDB Atlas connection string
 - `JWT_SECRET` — Secret key for signing JWT tokens
@@ -220,7 +220,7 @@ Copy `.env.example` to `.env` in both `server/` and `client/` (never commit `.en
 - `REDIS_URL` — Upstash Redis or local Redis URL
 - `CLIENT_URL` — Allowed frontend origin for CORS (e.g., `http://localhost:5173`)
 
-**Frontend (`client/.env`)**
+**Frontend (`frontend/.env`)**
 - `VITE_API_URL` — Backend API base URL (e.g., `http://localhost:5000/api`)
 
 ---
@@ -229,11 +229,11 @@ Copy `.env.example` to `.env` in both `server/` and `client/` (never commit `.en
 
 ```bash
 # Terminal 1: Start Backend
-cd server
+cd backend
 npm run dev
 
 # Terminal 2: Start Frontend
-cd client
+cd frontend
 npm run dev
 ```
 
@@ -244,7 +244,7 @@ npm run dev
 All external services (Gemini, Pinecone, Redis, MongoDB models) are mocked in tests so no external credentials are required.
 
 ```bash
-cd server
+cd backend
 npm test
 ```
 
@@ -253,8 +253,8 @@ npm test
 ## Building the Backend Docker Image
 
 ```bash
-docker build -t ai-study-assistant-server ./server
-docker run -p 5000:5000 --env-file ./server/.env ai-study-assistant-server
+docker build -t ai-study-assistant-server ./backend
+docker run -p 5000:5000 --env-file ./backend/.env ai-study-assistant-server
 ```
 
 ---
@@ -273,14 +273,14 @@ The workflow in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs auto
 
 ### Backend — Render
 1. Create a new **Web Service** on [Render](https://render.com) connected to your GitHub repository.
-2. Set **Root Directory** to `server`.
+2. Set **Root Directory** to `backend`.
 3. Set **Build Command** to `npm install`.
 4. Set **Start Command** to `npm start`.
 5. Add environment variables (`MONGODB_URI`, `JWT_SECRET`, `GEMINI_API_KEY`, `PINECONE_API_KEY`, `PINECONE_INDEX`, `REDIS_URL`, `CLIENT_URL`).
 
 ### Frontend — Vercel
 1. Import the GitHub repository in [Vercel](https://vercel.com).
-2. Set **Root Directory** to `client`.
+2. Set **Root Directory** to `frontend`.
 3. Set **Build Command** to `npm run build` and **Output Directory** to `dist`.
 4. Add environment variable `VITE_API_URL` pointing to your Render backend URL (e.g., `https://your-backend.onrender.com/api`).
 5. Update `CLIENT_URL` in Render to match your Vercel URL.
